@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  web:
+    build: .  # Verweist auf das Dockerfile im aktuellen Verzeichnis
+    ports:
+      - "5000:5000"  # Exponiert Port 5000 des Web-Containers
+    volumes:
+      - .:/app  # Live-Reload: Verknüpft das Host-Verzeichnis mit dem Container
+    depends_on:
+      - redis  # Startet den Web-Service erst, wenn Redis läuft
+
+  redis:
+    image: "redis:alpine"  # Verwendet ein fertiges Image von Docker Hub
